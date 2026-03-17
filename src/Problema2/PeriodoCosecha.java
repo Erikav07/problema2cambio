@@ -1,32 +1,29 @@
 package Problema2;
 
 public class PeriodoCosecha {
-    private float cantidadadCosechada;
-    private String temporada;
-    private Fruta Fruta;
 
-    public PeriodoCosecha(String temporada,
-                          float cantidadEstimadaPorHectarea,
-                          Fruta Fruta) {
+    private float cantidadCosechada;
+    private String temporada;
+
+    public PeriodoCosecha(String temporada, float cantidadEstimadaPorHectarea) {
 
         this.temporada = temporada;
-        this.cantidadadCosechada = cantidadEstimadaPorHectarea;
-        this.Fruta = Fruta;
+        this.cantidadCosechada = cantidadEstimadaPorHectarea;
     }
 
-    public float calcularProduccionTotal() {
-        return Fruta.getExtension() * cantidadadCosechada;
+    public float calcularProduccionTotal(float extension) {
+        return extension * cantidadCosechada;
     }
 
-    public float obtenerCostoTotalPeriodo() {
-        return calcularProduccionTotal() *
-                Fruta.getCostoProduccion();
+    public float obtenerCostoTotalPeriodo(float extension, float costoProduccion) {
+        return calcularProduccionTotal(extension) * costoProduccion;
     }
 
-    public float obtenerGananciasEstimadas() {
-        float ingreso = calcularProduccionTotal() *
-                Fruta.getPrecioVenta();
-        return ingreso - obtenerCostoTotalPeriodo();
+    public float obtenerGananciasEstimadas(float extension, float precioVenta, float costoProduccion) {
+
+        float ingreso = calcularProduccionTotal(extension) * precioVenta;
+
+        return ingreso - obtenerCostoTotalPeriodo(extension, costoProduccion);
     }
 
     public String getTemporada() {
@@ -34,20 +31,13 @@ public class PeriodoCosecha {
     }
 
     public float getCantidadEstimadaPorHectarea() {
-        return cantidadadCosechada;
-    }
-
-    public Fruta getFruta() {
-        return Fruta;
+        return cantidadCosechada;
     }
 
     @Override
     public String toString() {
+
         return "Temporada: " + temporada +
-                "\nProducción total: " + calcularProduccionTotal() +
-                "\nCosto total: " + obtenerCostoTotalPeriodo() +
-                "\nGanancia estimada: " + obtenerGananciasEstimadas();
+                "\nCantidad estimada por hectarea: " + cantidadCosechada;
     }
-
-
 }
